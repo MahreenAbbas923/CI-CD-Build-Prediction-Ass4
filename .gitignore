@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# Generated model
+model.pkl
+
+# Generated predictions
+predictions.csv
+output/
+
+# IDE configurations
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cicd-predictor-deployment
+
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: cicd-predictor
+
+  template:
+    metadata:
+      labels:
+        app: cicd-predictor
+
+    spec:
+      containers:
+        - name: cicd-predictor
+
+          image: cicd-build-predictor:v1
+
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 5000
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "768Mi"
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            periodSeconds: 5
+            failureThreshold: 30
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          volumeMounts:
+            - name: input-storage
+              mountPath: /input/data
+              readOnly: true
+
+            - name: output-storage
+              mountPath: /output
+
+      volumes:
+        - name: input-storage
+          persistentVolumeClaim:
+            claimName: cicd-input-pvc
+
+        - name: output-storage
+          persistentVolumeClaim:
+            claimName: cicd-output-pvc

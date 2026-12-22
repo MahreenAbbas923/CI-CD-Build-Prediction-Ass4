@@ -1,0 +1,35 @@
+# Git files
+.git
+.gitignore
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE files
+.vscode/
+.idea/
+
+# Generated files
+model.pkl
+predictions.csv
+output/
+
+# Testing dataset
+data/cicd_build_test_data.csv
+
+# Kubernetes configurations
+kubernetes/
+
+# Documentation
+README.md
+
+# Temporary files
+*.log
+*.tmp
+.envS
